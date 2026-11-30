@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="StudyBloom: caderno digital para organizar tarefas, calendário, foco e anotações da rotina de estudos.">
+  <title>StudyBloom | Organizador de estudos</title>
+  <link rel="icon" href="img/flor.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <a class="brand" href="#inicio">
+      <img src="img/flor.svg" alt="" width="30" height="36">
+      <span>StudyBloom</span>
+    </a>
+    <nav class="site-nav" aria-label="Navegação principal">
+      <ul>
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#resumo">Resumo</a></li>
+        <li><a href="#materias">Matérias</a></li>
+        <li><a href="#tarefas">Tarefas</a></li>
+        <li><a href="#calendario">Calendário</a></li>
+        <li><a href="#ferramentas">Ferramentas</a></li>
+      </ul>
+    </nav>
+    <p class="spine-note">Um passo de cada vez.</p>
+    <button id="theme-toggle" class="theme-btn" type="button" aria-pressed="false">Tema escuro: desligado</button>
+  </header>
+
+  <div class="page">
+    <main id="conteudo">
+      <p class="print-title">StudyBloom, organizador de estudos</p>
+
+      <section id="inicio" class="hero" aria-labelledby="titulo-inicio">
+        <div class="hero-text">
+          <p class="margin-note">Hoje é <span id="today-label">dia de estudar</span></p>
+          <h1 id="titulo-inicio">Pequenos passos também são conquistas.</h1>
+          <p class="lead">O StudyBloom é um caderno digital para quem estuda na faculdade. Aqui você anota tarefas e prazos, vê tudo no calendário, cronometra seus períodos de foco e guarda lembretes, sem precisar criar conta.</p>
+          <p id="greeting" class="greeting">Olá, estudante.</p>
+          <form id="name-form" class="name-form" novalidate>
+            <label for="student-name">Como devo te chamar?</label>
+            <div class="inline-row">
+              <input id="student-name" name="student-name" type="text" maxlength="40" autocomplete="given-name" placeholder="Seu primeiro nome">
+              <button class="btn" type="submit">Salvar nome</button>
+            </div>
+            <p class="form-error" id="name-error" role="alert" hidden></p>
+          </form>
+        </div>
+        <figure class="polaroid">
+          <img src="img/flor.svg" alt="Desenho de uma flor lilás com duas folhas verdes" width="200" height="240">
+          <figcaption>cresça no seu ritmo</figcaption>
+        </figure>
+      </section>
+
+      <section id="resumo" class="section summary" aria-labelledby="titulo-resumo">
+        <div class="section-head">
+          <h2 id="titulo-resumo">Como está a sua semana</h2>
+        </div>
+        <p id="summary-text" class="summary-text" aria-live="polite">Você ainda não cadastrou tarefas.</p>
+        <progress id="progress-bar" max="100" value="0" aria-label="Porcentagem de tarefas concluídas">0%</progress>
+        <dl class="counts">
+          <div><dt>Pendentes</dt><dd id="pending-tasks">0</dd></div>
+          <div><dt>Concluídas</dt><dd id="completed-tasks">0</dd></div>
+          <div><dt>Atrasadas</dt><dd id="late-tasks">0</dd></div>
+          <div><dt>Focos de hoje</dt><dd id="focus-count">0</dd></div>
+        </dl>
+      </section>
+
+      <section id="materias" class="section" aria-labelledby="titulo-materias">
+        <div class="section-head">
+          <h2 id="titulo-materias">Minhas matérias</h2>
+          <p>Cada pasta mostra quantas tarefas ainda estão abertas naquela disciplina.</p>
+        </div>
+        <ul class="subjects">
+          <li class="subject tone-lilac" data-subject="Programação">
+            <h3>Programação</h3>
+            <p>Lógica, algoritmos e linguagens.</p>
+            <p class="subject-count" data-role="count">Nenhuma tarefa pendente</p>
+            <a class="subject-link" href="#tarefas" data-subject-link="Programação">Ver tarefas de Programação</a>
+          </li>
+          <li class="subject tone-sage" data-subject="Matemática">
+            <h3>Matemática</h3>
+            <p>Cálculo, listas de exercícios e provas.</p>
+            <p class="subject-count" data-role="count">Nenhuma tarefa pendente</p>
+            <a class="subject-link" href="#tarefas" data-subject-link="Matemática">Ver tarefas de Matemática</a>
+          </li>
+          <li class="subject tone-peach" data-subject="Desenvolvimento Web">
+            <h3>Desenvolvimento Web</h3>
+            <p>HTML, CSS e JavaScript na prática.</p>
+            <p class="subject-count" data-role="count">Nenhuma tarefa pendente</p>
+            <a class="subject-link" href="#tarefas" data-subject-link="Desenvolvimento Web">Ver tarefas de Desenvolvimento Web</a>
+          </li>
+          <li class="subject tone-blue" data-subject="Outras disciplinas">
+            <h3>Outras disciplinas</h3>
+            <p>Leituras, seminários e trabalhos extras.</p>
+            <p class="subject-count" data-role="count">Nenhuma tarefa pendente</p>
+            <a class="subject-link" href="#tarefas" data-subject-link="Outras disciplinas">Ver tarefas de Outras disciplinas</a>
+          </li>
+        </ul>
+      </section>
+
+      <section id="tarefas" class="section" aria-labelledby="titulo-tarefas">
+        <div class="section-head">
+          <h2 id="titulo-tarefas">Minhas tarefas</h2>
+          <p>Anote o que precisa ser feito, marque quando terminar e filtre a lista como preferir.</p>
+        </div>
+
+        <form id="task-form" class="task-form taped" novalidate>
+          <div class="field">
+            <label for="task-name">Nome da tarefa</label>
+            <input id="task-name" name="task-name" type="text" maxlength="90" placeholder="Ex.: Revisar a matéria da prova">
+          </div>
+          <div class="field">
+            <label for="task-subject">Matéria</label>
+            <select id="task-subject" name="task-subject">
+              <option value="">Escolha uma matéria</option>
+              <option>Programação</option>
+              <option>Matemática</option>
+              <option>Desenvolvimento Web</option>
+              <option>Outras disciplinas</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="task-date">Entrega</label>
+            <input id="task-date" name="task-date" type="date">
+          </div>
+          <button class="btn" type="submit">Adicionar tarefa</button>
+          <p class="form-error" id="task-error" role="alert" hidden></p>
+        </form>
+
+        <div class="filters">
+          <div class="chips" role="group" aria-label="Filtrar tarefas por situação">
+            <button class="chip" type="button" data-filter="all" aria-pressed="true">Todas</button>
+            <button class="chip" type="button" data-filter="pending" aria-pressed="false">Pendentes</button>
+            <button class="chip" type="button" data-filter="done" aria-pressed="false">Concluídas</button>
+          </div>
+          <div class="filter-subject">
+            <label for="filter-subject">Mostrar matéria</label>
+            <select id="filter-subject" name="filter-subject">
+              <option value="all">Todas as matérias</option>
+              <option>Programação</option>
+              <option>Matemática</option>
+              <option>Desenvolvimento Web</option>
+              <option>Outras disciplinas</option>
+            </select>
+          </div>
+          <button id="clear-done" class="btn-soft" type="button">Limpar concluídas</button>
+        </div>
+
+        <p id="tasks-status" class="status" role="status"></p>
+        <ul id="tasks-list" class="task-list"></ul>
+      </section>
+
+      <section id="calendario" class="section" aria-labelledby="titulo-calendario">
+        <div class="section-head">
+          <h2 id="titulo-calendario">Calendário de entregas</h2>
+          <p>Os dias com tarefa mostram a quantidade no canto. Clique em um dia para ver os detalhes.</p>
+        </div>
+        <div class="calendar-layout">
+          <div class="calendar">
+            <div class="calendar-nav">
+              <button id="previous-month" class="btn-soft" type="button">Mês anterior</button>
+              <h3 id="calendar-month">Mês</h3>
+              <button id="next-month" class="btn-soft" type="button">Próximo mês</button>
+            </div>
+            <div class="calendar-grid calendar-weekdays" aria-hidden="true">
+              <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
+            </div>
+            <div id="calendar-grid" class="calendar-grid"></div>
+            <button id="calendar-today" class="btn-text" type="button">Voltar para hoje</button>
+          </div>
+          <div id="day-details" class="day-details" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section id="ferramentas" class="section" aria-labelledby="titulo-ferramentas">
+        <div class="section-head">
+          <h2 id="titulo-ferramentas">Ferramentas de estudo</h2>
+          <p>Um cronômetro para manter o foco, metas da semana e um bloco de anotações.</p>
+        </div>
+
+        <div class="tools">
+          <article class="tool timer-tool" aria-labelledby="titulo-pomodoro">
+            <h3 id="titulo-pomodoro">Cronômetro de foco</h3>
+            <div class="chips" role="group" aria-label="Escolher o tipo de período">
+              <button class="chip" type="button" data-mode="focus" aria-pressed="true">Foco, 25 min</button>
+              <button class="chip" type="button" data-mode="break" aria-pressed="false">Pausa, 5 min</button>
+            </div>
+            <p id="pomodoro-display" class="timer-display" role="timer">25:00</p>
+            <progress id="pomodoro-progress" max="100" value="0" aria-label="Andamento do período">0%</progress>
+            <p id="pomodoro-status" class="status" role="status">Pronto para começar um período de foco.</p>
+            <div class="timer-controls">
+              <button id="pomodoro-start" class="btn" type="button">Iniciar</button>
+              <button id="pomodoro-pause" class="btn-soft" type="button" disabled>Pausar</button>
+              <button id="pomodoro-reset" class="btn-soft" type="button">Reiniciar</button>
+            </div>
+          </article>
+
+          <article class="tool goals-tool" aria-labelledby="titulo-metas">
+            <h3 id="titulo-metas">Metas da semana</h3>
+            <form id="goal-form" novalidate>
+              <label for="goal-name">Nova meta</label>
+              <div class="inline-row">
+                <input id="goal-name" name="goal-name" type="text" maxlength="80" placeholder="Ex.: Estudar 5 horas">
+                <button class="btn" type="submit">Adicionar meta</button>
+              </div>
+              <p class="form-error" id="goal-error" role="alert" hidden></p>
+            </form>
+            <p id="goals-status" class="status" role="status"></p>
+            <ul id="goals-list" class="goal-list"></ul>
+          </article>
+        </div>
+
+        <article class="notes-area" aria-labelledby="titulo-notas">
+          <h3 id="titulo-notas">Bloco de anotações</h3>
+          <form id="notes-form" class="notes-form taped" novalidate>
+            <div class="field">
+              <label for="note-title">Título</label>
+              <input id="note-title" name="note-title" type="text" maxlength="60" placeholder="Ex.: Resumo da aula">
+            </div>
+            <div class="field">
+              <label for="note-content">Anotação</label>
+              <textarea id="note-content" name="note-content" rows="3" maxlength="400" placeholder="Escreva aqui o que não pode esquecer"></textarea>
+            </div>
+            <button class="btn" type="submit">Salvar anotação</button>
+            <p class="form-error" id="notes-error" role="alert" hidden></p>
+          </form>
+          <p id="notes-status" class="status" role="status"></p>
+          <ul id="notes-list" class="postits"></ul>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div>
+        <p class="footer-brand">StudyBloom</p>
+        <p>Organizador de estudos feito como projeto da disciplina Introdução ao Desenvolvimento Web, na UNEMAT, em 2026.</p>
+      </div>
+      <div>
+        <h2 class="footer-title">Contato</h2>
+        <p>Dúvidas ou sugestões? Abra uma issue no repositório do projeto no GitHub.</p>
+      </div>
+      <div>
+        <h2 class="footer-title">Créditos</h2>
+        <p>Ideia, código e desenho da flor por Maria Eduarda Esposito.</p>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
